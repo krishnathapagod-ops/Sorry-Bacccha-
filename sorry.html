@@ -1,0 +1,295 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry Baccha ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c9, #ffd6e7, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.85);
+    padding: 35px 23px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 10px 35px #d45b8970;
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+}
+
+h1 {
+    color: #e84375;
+    margin: 15px 0;
+    font-size: 29px;
+}
+
+p {
+    color: #754052;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.highlight {
+    color: #e84375;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 14px 22px;
+    border-radius: 30px;
+    margin: 8px 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+.yes {
+    background: #ff4f87;
+    color: white;
+}
+
+.no {
+    background: #ffe0eb;
+    color: #d6336c;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    background: #fff0f5;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+#finalMessage {
+    color: #e84375;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #b45b7b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>I'm Sorry Baccha 🥺</h1>
+
+    <p>
+        Heyyy my favourite person,
+        my <span class="highlight">Deviii Jiii</span> 💗
+    </p>
+
+    <div class="message">
+        <p>
+            I know I might have hurt you, upset you,
+            or done something that made you sad.
+        </p>
+
+        <p>
+            But trust me, Mommy, hurting you was
+            never something I wanted.
+        </p>
+
+        <p>
+            You're really special to me, Baccha.
+            I don't want a silly mistake or misunderstanding
+            to make you feel unloved. 🥺
+        </p>
+    </div>
+
+    <h2 style="color:#e84375;">Will you forgive me? 💌</h2>
+
+    <p>
+        I promise to try to understand you better,
+        listen to you and make things right.
+    </p>
+
+    <button class="yes" onclick="forgive()">
+        I forgive you ❤️
+    </button>
+
+    <button class="no" onclick="angry()">
+        Still angry 😤
+    </button>
+
+    <div id="response" class="hidden">
+
+        <div class="message">
+            <p id="responseText"></p>
+        </div>
+
+        <div id="finalMessage"></div>
+
+        <button class="yes" onclick="celebrate()">
+            One more hug? 🫂
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with lots of love, just for my Deviii Jiii 💗
+    </div>
+
+</div>
+
+<script>
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️","💗","💕","💖","💘"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (4 + Math.random()*4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 350);
+
+
+// Confetti
+function confetti() {
+    const emojis = ["💗","❤️","✨","💕","🎉","💖"];
+
+    for(let i = 0; i < 70; i++) {
+        const item = document.createElement("div");
+
+        item.innerHTML = emojis[
+            Math.floor(Math.random()*emojis.length)
+        ];
+
+        item.style.position = "fixed";
+        item.style.left = Math.random()*100 + "vw";
+        item.style.top = "-30px";
+        item.style.fontSize = "22px";
+        item.style.zIndex = "10";
+        item.style.pointerEvents = "none";
+
+        document.body.appendChild(item);
+
+        const x = (Math.random()-0.5)*300;
+        const y = 500 + Math.random()*400;
+
+        item.animate([
+            {transform:"translate(0,0) rotate(0deg)", opacity:1},
+            {transform:`translate(${x}px,${y}px) rotate(720deg)`, opacity:0}
+        ], {
+            duration: 2000 + Math.random()*2000,
+            easing:"ease-out"
+        });
+
+        setTimeout(() => item.remove(), 4500);
+    }
+}
+
+
+// Forgiveness button
+function forgive() {
+    document.getElementById("response").classList.remove("hidden");
+
+    document.getElementById("responseText").innerHTML =
+    "AWWWW MY BACCHAAAA!! 😭❤️ You just made me the happiest person ever!";
+
+    document.getElementById("finalMessage").innerHTML =
+    "I LOVE YOU SO MUCH MOMMYYY!! 💋💗";
+
+    confetti();
+}
+
+
+// Still angry button
+function angry() {
+    document.getElementById("response").classList.remove("hidden");
+
+    document.getElementById("responseText").innerHTML =
+    "Okayyy Mommy 😭🥺 Take your time. I'll wait until my princess feels better. Sending unlimited hugs and kisses! 🫂💗";
+
+    document.getElementById("finalMessage").innerHTML =
+    "But remember, your Baccha loves youuu!! ❤️";
+}
+
+
+// Hug button
+function celebrate() {
+    confetti();
+
+    document.getElementById("finalMessage").innerHTML =
+    "BIGGEST HUGGG FOR MY DEVIII JIII!! 🫂💕 I LOVE YOU FOREVER!!";
+
+}
+
+</script>
+
+</body>
+</html>
+```
